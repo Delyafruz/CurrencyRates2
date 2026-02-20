@@ -41,11 +41,15 @@ try
     }
     Console.WriteLine($"\nTotal currencies: {count}");
     Console.WriteLine(" \nBITCOIN RATE: ");
+
     string btcUrl = "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd";
     string btcResponse = await client.GetStringAsync(btcUrl);
+
     JToken btcTiken = JToken.Parse(btcResponse);
+
     decimal btcInUsd=btcTiken["bitcoin"]["usd"].Value<decimal>();
     decimal btcInKzt = btcInUsd * usdRate;
+
     string btcUsdFormatted = btcInUsd.ToString("N2", CultureInfo.InvariantCulture).Replace(",", " ");
     string btcKztFormatted = btcInKzt.ToString("N0", CultureInfo.InvariantCulture).Replace(",", " ");
 
